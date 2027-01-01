@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f1eb" />
+    <title>Focus Flow</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2320221f%22/><circle cx=%2232%22 cy=%2232%22 r=%229%22 fill=%22%23d4ef71%22/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Focus Flow home">
+          <span class="brand-mark"><span></span></span>
+          <span>Focus Flow</span>
+        </a>
+
+        <nav class="nav-list" aria-label="Primary navigation">
+          <button class="nav-item active" data-view="today">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+            <span>Today</span>
+          </button>
+          <button class="nav-item" data-view="tasks">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
+            <span>Tasks</span>
+            <b id="task-count">0</b>
+          </button>
+          <button class="nav-item" data-view="insights">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+            <span>Insights</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item" id="theme-toggle" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c-1.5 1.5-3 2-4.5 1.5A6 6 0 0 1 9.5 6.5C10 5 10.5 3.5 12 3Z"/></svg>
+            <span>Dark mode</span>
+            <span class="toggle" aria-hidden="true"><span></span></span>
+          </button>
+          <div class="profile">
+            <div class="avatar">DB</div>
+            <div><strong>Darsh Barot</strong><small>Personal workspace</small></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="date-label">Today</p>
+            <h1 id="greeting">Good morning</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="sound-toggle" type="button" aria-label="Toggle ambient sound">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Zm5 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+            </button>
+            <button class="primary-button" id="quick-focus" type="button">
+              <span>+</span> Start focus
+            </button>
+          </div>
+        </header>
+
+        <section class="dashboard" id="today-view">
+          <article class="focus-card">
+            <div class="focus-card-head">
+              <div>
+                <p class="eyebrow">FOCUS SESSION</p>
+                <h2 id="session-title">Deep work</h2>
+              </div>
+              <button class="dots-button" type="button" aria-label="Session options">•••</button>
+            </div>
+            <div class="timer" id="timer">25:00</div>
+            <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="timer-actions">
+              <button class="secondary-button" id="reset-timer" type="button" aria-label="Reset timer">↻</button>
+              <button class="timer-button" id="start-timer" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+                <span>Start</span>
+              </button>
+              <button class="secondary-button" id="skip-timer" type="button" aria-label="Skip session">»</button>
+            </div>
+          </article>
+
+          <article class="tasks-card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">TODAY</p>
+                <h2>My tasks</h2>
+              </div>
+              <button class="add-button" id="add-task" type="button" aria-label="Add task">+</button>
+            </div>
+            <form class="task-form" id="task-form" hidden>
+              <input id="task-input" type="text" maxlength="80" placeholder="What needs your attention?" aria-label="Task name" />
+              <button type="submit">Add</button>
+            </form>
+            <div class="task-list" id="task-list"></div>
+          </article>
+
+          <article class="stats-card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">THIS WEEK</p>
+                <h2>Focus activity</h2>
+              </div>
+              <span class="trend">↗ 12%</span>
+            </div>
+            <div class="chart" aria-label="Weekly focus chart">
+              <div class="chart-bars">
+                <div><span style="height:42%"></span><small>M</small></div>
+                <div><span style="height:68%"></span><small>T</small></div>
+                <div><span style="height:55%"></span><small>W</small></div>
+                <div><span class="highlight" style="height:88%"></span><small>T</small></div>
+                <div><span style="height:62%"></span><small>F</small></div>
+                <div><span style="height:34%"></span><small>S</small></div>
+                <div><span style="height:48%"></span><small>S</small></div>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div><strong id="focus-minutes">6h 20m</strong><small>Focused</small></div>
+              <div><strong>3</strong><small>Sessions</small></div>
+              <div><strong>82%</strong><small>Daily goal</small></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="placeholder-view" id="tasks-view" hidden>
+          <div class="placeholder-icon">✓</div>
+          <h2>Everything in one place</h2>
+          <p>Use Today to add and complete the tasks that matter right now.</p>
+          <button class="primary-button" data-go-today type="button">Go to Today</button>
+        </section>
+
+        <section class="placeholder-view" id="insights-view" hidden>
+          <div class="placeholder-icon">↗</div>
+          <h2>Your focus is trending upward</h2>
+          <p>Keep one daily session and your consistency score will grow.</p>
+          <button class="primary-button" data-go-today type="button">Start a session</button>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
